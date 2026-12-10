@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-104852-BD4D-kagey-a301976-grid-no-leaf-mod-ten",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $G_n$ be the grid graph with $3$ rows and $n$ columns, with edges between horizontally or vertically adjacent grid points. Let $a(n)$ be the number of spanning subgraphs of $G_n$ in which every vertex has degree different from $1$. Kagey conjectured that for every integer $n>2$,\n$$a(n)\\equiv 3\\pmod{10}.$$",
+          "title": "Kagey’s modulo-ten conjecture for no-leaf subgraphs of the 3 × n grid (OEIS A301976)",
+          "value": "The congruence predicts the same final decimal digit for the counts of no-leaf spanning subgraphs at every grid length from three onward."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $G_n$ 为 $3$ 行 $n$ 列的网格图，横向或纵向相邻的格点之间连边。设 $a(n)$ 为 $G_n$ 中每个顶点的度都不等于 $1$ 的生成子图数。Kagey 猜想，对每个整数 $n>2$，\n$$a(n)\\equiv 3\\pmod{10}.$$",
+          "title": "Kagey 关于 3 × n 网格无叶生成子图数模 10 的猜想（OEIS A301976）",
+          "value": "该猜想预言，只要网格至少有三列，无叶生成子图计数的十进制末位就恒为 3。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Kagey"
+        ],
+        "locator": "OEIS A301976, COMMENTS (%C), “Conjecture: a(n) mod 10 = 3 for n > 2.”",
+        "path": "README.md",
+        "prior_credit": "Peter Kagey posed the congruence in the OEIS entry. The cited TrureTuring declaration proves it for every natural number greater than two using the spanning edge-subgraph count.",
+        "revision": "36693bf01b4229e6615b896bf460d3145fae41e6",
+        "sha256": "8ca86b90ddb55b68d628c03ed7077db7f248f84b98495ac665e5d02d8fab606a"
+      },
+      "state": "preparing",
+      "target_digest": "4e741ab930e67dbbfc8a752055c84a6ca3789cfb513dccf6396a235ddea58466"
+    }
+  }
 }
