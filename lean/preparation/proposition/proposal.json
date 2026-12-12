@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $G_n$ be the grid graph with $3$ rows and $n$ columns, with edges between horizontally or vertically adjacent grid points.",
+      "id": "grid-adjacency",
+      "lean_fragment": "abbrev A301976Grid.Edge (n : ℕ) :=\n  {p : Fin n × Fin 5 // p.2.val < 2 ∨ p.1.val + 1 < n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All $3n$ grid vertices are retained. The choice is a subset of the grid edges, so isolated vertices are allowed.",
+      "id": "spanning-edge-choice",
+      "lean_fragment": "noncomputable def A301976Grid.gridEdges (n : ℕ) : Finset (A301976Grid.Edge n) := Finset.univ\n\n/-- The number of selected grid edges incident to a vertex. -/\nnoncomputable def A301976Grid.degree {n : ℕ} (H : Finset (A301976Grid.Edge n)) (x : Fin 3 × Fin n) : ℕ :=\n  (H.filter fun e ↦\n    if hk : e.1.2.val < 2 then\n      x = (⟨e.1.2.val, by omega⟩, e.1.1) ∨\n        x = (⟨e.1.2.val + 1, by omega⟩, e.1.1)\n    else\n      x = (⟨e.1.2.val - 2, by omega⟩, e.1.1) ∨\n        x = (⟨e.1.2.val - 2, by omega⟩, ⟨e.1.1.val + 1, by omega⟩)).card\n\n/-- A spanning edge-subgraph has no leaf. Isolated vertices are allowed. -/\ndef A301976Grid.NoLeaf {n : ℕ} (H : Finset (A301976Grid.Edge n)) : Prop :=\n  ∀ x : Fin 3 × Fin n, A301976Grid.degree H x ≠ 1\n\n/-- The literal number of no-leaf spanning edge-subgraphs of the `3 x n` grid. -/\nnoncomputable def A301976Grid.a (n : ℕ) : ℕ :=\n  ((A301976Grid.gridEdges n).powerset.filter (A301976Grid.NoLeaf (n := n))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subgraphs of $G_n$ in which every vertex has degree different from $1$.",
+      "id": "degree-one-exclusion",
+      "lean_fragment": "noncomputable def A301976Grid.degree {n : ℕ} (H : Finset (A301976Grid.Edge n)) (x : Fin 3 × Fin n) : ℕ :=\n  (H.filter fun e ↦\n    if hk : e.1.2.val < 2 then\n      x = (⟨e.1.2.val, by omega⟩, e.1.1) ∨\n        x = (⟨e.1.2.val + 1, by omega⟩, e.1.1)\n    else\n      x = (⟨e.1.2.val - 2, by omega⟩, e.1.1) ∨\n        x = (⟨e.1.2.val - 2, by omega⟩, ⟨e.1.1.val + 1, by omega⟩)).card\n\n/-- A spanning edge-subgraph has no leaf. Isolated vertices are allowed. -/\ndef A301976Grid.NoLeaf {n : ℕ} (H : Finset (A301976Grid.Edge n)) : Prop :=\n  ∀ x : Fin 3 × Fin n, A301976Grid.degree H x ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the number of spanning subgraphs of $G_n$ in which every vertex has degree different from $1$.",
+      "id": "literal-count",
+      "lean_fragment": "noncomputable def A301976Grid.a (n : ℕ) : ℕ :=\n  ((A301976Grid.gridEdges n).powerset.filter (A301976Grid.NoLeaf (n := n))).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kagey conjectured that for every integer $n>2$,\n$$a(n)\\equiv 3\\pmod{10}.$$",
+      "id": "strict-cutoff-and-congruence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n → A301976Grid.a n % 10 = 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-36693bf01b4229e6615b896bf460d3145fae41e6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies the grid edges and the allowable spanning edge selections and states that their number has remainder three on division by ten at every width of at least three columns.",
+      "credit": "Peter Kagey posed the congruence in the On-Line Encyclopedia of Integer Sequences in 2018. Trureturing later proved the congruence for the complete range. Colin Barker posed the separate recurrence used in that proof.",
+      "motivation": "Enumerating spanning subgraphs with no vertices of degree one gives a sequence whose last decimal digit is conjectured to stabilize when the three-row grid reaches three columns.",
+      "statement": "For each positive integer $n$, let $G_n$ be the grid graph with $3$ rows and $n$ columns, with edges between horizontally or vertically adjacent grid points. Let $a(n)$ be the number of spanning subgraphs of $G_n$ in which every vertex has degree different from $1$. Kagey conjectured that for every integer $n>2$,\n$$a(n)\\equiv 3\\pmod{10}.$$",
+      "title": "Kagey’s modulo-ten conjecture for no-leaf subgraphs of the 3 × n grid (OEIS A301976)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述刻画三行网格中允许选择的边与无叶条件，并断言列数至少为三时，所有满足条件的生成子图个数除以十的余数恒为三。",
+      "credit": "Peter Kagey 于二〇一八年在《整数数列在线百科全书》提出这条同余猜想。Trureturing 随后证明了猜想的完整范围，证明中使用的递推式是 Colin Barker 另行提出的猜想。",
+      "motivation": "对三行网格图中没有度为一的顶点的生成子图计数，可以得到一个数列。原猜想指出，当列数至少为三时，这个计数的十进制末位恒为三。",
+      "statement": "对每个正整数 $n$，设 $G_n$ 为 $3$ 行 $n$ 列的网格图，横向或纵向相邻的格点之间连边。设 $a(n)$ 为 $G_n$ 中每个顶点的度都不等于 $1$ 的生成子图数。Kagey 猜想，对每个整数 $n>2$，\n$$a(n)\\equiv 3\\pmod{10}.$$",
+      "title": "Kagey 关于 3 × n 网格无叶生成子图数模 10 的猜想（OEIS A301976）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-104852-BD4D-kagey-a301976-grid-no-leaf-mod-ten",
+  "review_scope": {
+    "boundary_cases": "The offset starts the sequence at one. The strict cutoff first applies at width three, horizontal edges require a next column, and degree zero is allowed.",
+    "correspondence": {
+      "conclusion": "The count of qualifying spanning edge selections has remainder three on division by ten for every width in the source range.",
+      "correspondence": "Canonical edge labels encode each adjacent pair once. Filtering the powerset by the literal degree restriction counts the configurations specified by the source, and natural remainder states its congruence.",
+      "definitions": "The entry’s unit-length matchsticks and illustrated isolated grid points agree with the finite set of nearest-neighbour edges, their incident selected-edge counts and the universal degree restriction.",
+      "hypotheses": "The graph has exactly three rows. Its width is a natural number strictly above two, and its full grid vertex set is fixed for every edge selection.",
+      "reviewer": "site-review-hLDIPfzl9DXT22266BXXTqgwnY4jTiEprsiHUCP645k",
+      "scope": "This is Kagey’s entire congruence. The two statements separately attributed to Colin Barker in the formula section have their own original locators.",
+      "source_statement": "The second comment in OEIS A301976 gives the final-digit conjecture for the sequence named in the entry and applies it at every width above two."
+    },
+    "dependencies": "The proposition uses finite edge sets, vertex incidence and natural remainder. The separately cited Trureturing solution uses Barker’s recurrence in its proof.",
+    "domains": "Widths and cardinalities are natural numbers. Three row indices and the given number of column indices form the finite grid vertex type.",
+    "nonvacuity": "Width three satisfies the strict width bound. The empty set of edges is an allowed spanning edge selection at every admissible width.",
+    "preparer": "site-publication-36693bf01b4229e6615b896bf460d3145fae41e6",
+    "reviewer": "site-review-hLDIPfzl9DXT22266BXXTqgwnY4jTiEprsiHUCP645k",
+    "source_sha256": "8ca86b90ddb55b68d628c03ed7077db7f248f84b98495ac665e5d02d8fab606a",
+    "target_digest": "4e741ab930e67dbbfc8a752055c84a6ca3789cfb513dccf6396a235ddea58466"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Kagey"
+    ],
+    "locator": "OEIS A301976, COMMENTS (%C), “Conjecture: a(n) mod 10 = 3 for n > 2.”",
+    "path": "README.md",
+    "prior_credit": "Peter Kagey posed the congruence in the OEIS entry. The cited TrureTuring declaration proves it for every natural number greater than two using the spanning edge-subgraph count.",
+    "revision": "36693bf01b4229e6615b896bf460d3145fae41e6",
+    "sha256": "8ca86b90ddb55b68d628c03ed7077db7f248f84b98495ac665e5d02d8fab606a"
+  },
+  "source_digest": "8ca86b90ddb55b68d628c03ed7077db7f248f84b98495ac665e5d02d8fab606a",
+  "sources": {
+    "README.md": {
+      "sha256": "8ca86b90ddb55b68d628c03ed7077db7f248f84b98495ac665e5d02d8fab606a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Int.ModEq\nimport Mathlib.Tactic.FinCases\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Ring\n\nopen scoped Classical\n\n/-- For each column, labels 0 and 1 are vertical edges and labels 2 through 4\n    are horizontal edges to the next column. -/\nabbrev A301976Grid.Edge (n : ℕ) :=\n  {p : Fin n × Fin 5 // p.2.val < 2 ∨ p.1.val + 1 < n}\n\nnoncomputable instance (n : ℕ) : Fintype (A301976Grid.Edge n) :=\n  Fintype.ofFinset (p := {p : Fin n × Fin 5 | p.2.val < 2 ∨ p.1.val + 1 < n})\n    ((Finset.univ : Finset (Fin n × Fin 5)).filter\n      (fun p ↦ p.2.val < 2 ∨ p.1.val + 1 < n))\n    (by intro p; simp)\n\n/-- Every canonical grid-edge label occurs exactly once. -/\nnoncomputable def A301976Grid.gridEdges (n : ℕ) : Finset (A301976Grid.Edge n) := Finset.univ\n\n/-- The number of selected grid edges incident to a vertex. -/\nnoncomputable def A301976Grid.degree {n : ℕ} (H : Finset (A301976Grid.Edge n)) (x : Fin 3 × Fin n) : ℕ :=\n  (H.filter fun e ↦\n    if hk : e.1.2.val < 2 then\n      x = (⟨e.1.2.val, by omega⟩, e.1.1) ∨\n        x = (⟨e.1.2.val + 1, by omega⟩, e.1.1)\n    else\n      x = (⟨e.1.2.val - 2, by omega⟩, e.1.1) ∨\n        x = (⟨e.1.2.val - 2, by omega⟩, ⟨e.1.1.val + 1, by omega⟩)).card\n\n/-- A spanning edge-subgraph has no leaf. Isolated vertices are allowed. -/\ndef A301976Grid.NoLeaf {n : ℕ} (H : Finset (A301976Grid.Edge n)) : Prop :=\n  ∀ x : Fin 3 × Fin n, A301976Grid.degree H x ≠ 1\n\n/-- The literal number of no-leaf spanning edge-subgraphs of the `3 x n` grid. -/\nnoncomputable def A301976Grid.a (n : ℕ) : ℕ :=\n  ((A301976Grid.gridEdges n).powerset.filter (A301976Grid.NoLeaf (n := n))).card\n\n/-- Kagey’s conjecture in the COMMENTS of OEIS A301976. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n → A301976Grid.a n % 10 = 3\n",
+    "state": "preparing",
+    "target_digest": "4e741ab930e67dbbfc8a752055c84a6ca3789cfb513dccf6396a235ddea58466"
+  },
+  "target_id": "proposition"
+}
