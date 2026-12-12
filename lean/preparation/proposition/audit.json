@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The horizontal labels are absent in the final column, and the two vertical labels always stay within the three rows.",
+      "clause": "grid-adjacency",
+      "conclusion": "The subtype encodes exactly the horizontal and vertical nearest-neighbour edges of the three-row grid.",
+      "definitions": "The column and label encode each edge once. Vertical labels zero and one join successive rows in their own column. Labels two through four join the same row in successive columns.",
+      "dependencies": "The edge universe comes from the finite column and label types and the explicit validity filter on their product.",
+      "hypotheses": "The width specifies the available columns. The horizontal labels require a next column, and vertical labels are valid in every column.",
+      "nonvacuity": "A three-column grid has vertical edges in each column and horizontal edges between the first two and the last two columns.",
+      "quantifiers": "The grid is defined uniformly for each positive integer width, and the theorem quantifies over every natural width greater than two.",
+      "scope_and_credit": "The graph is the one named in the original OEIS entry and in its interpretation using unit-length matchsticks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last columns and the top and bottom rows contribute their vertices even when selected edges leave them isolated.",
+      "clause": "spanning-edge-choice",
+      "conclusion": "Each qualifying edge subset gives one spanning subgraph on all grid vertices, so different edge selections count separately.",
+      "definitions": "The complete grid-edge set is the finite universe of canonical labels. Its powerset selects edges while the vertex type remains the product of the row and column types.",
+      "dependencies": "The finite universe and its powerset enumerate each possible edge selection exactly once.",
+      "hypotheses": "The only restriction on a selected edge set is the absence of degree-one vertices. The retained vertices may be isolated.",
+      "nonvacuity": "The empty edge selection is a spanning subgraph with degree zero at every vertex and satisfies the filter.",
+      "quantifiers": "Every edge subset is a candidate and the degree condition ranges over every vertex of the same grid.",
+      "scope_and_credit": "The OEIS matchstick description and illustrated examples show that isolated grid points are part of the counting convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Boundary vertices use the same incident-edge count with the available edges, and any boundary vertex of degree one violates the condition.",
+      "clause": "degree-one-exclusion",
+      "conclusion": "The NoLeaf definition retains an edge subset precisely when its vertex degrees satisfy the condition in the source.",
+      "definitions": "For each grid vertex the degree definition filters selected edges by equality to one of their two endpoints and counts those incident edges.",
+      "dependencies": "The selected edge set and the finite vertex type supply the incident-edge count directly from endpoint equality.",
+      "hypotheses": "The degree predicate excludes exactly one incident selected edge at any vertex, and it permits zero incident edges.",
+      "nonvacuity": "A selected single edge supplies degree-one endpoints and fails the condition. The empty selection passes with degree zero everywhere.",
+      "quantifiers": "The degree test is required for every vertex in the spanning vertex set for each selected set of edges.",
+      "scope_and_credit": "The exclusion of degree one implements the no-leaf phrase in Kagey’s entry and matches its examples of selected edges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is available at widths one and two, which precede the conjecture’s range in the numbered sequence.",
+      "clause": "literal-count",
+      "conclusion": "The cardinality counts the literal configurations represented by the OEIS sequence with no quotient by grid symmetry.",
+      "definitions": "The sequence term is the cardinality of the powerset of the complete edge set filtered by the spanning no-leaf predicate.",
+      "dependencies": "The natural-valued cardinality depends only on the complete grid-edge universe and the explicit no-leaf filter.",
+      "hypotheses": "A subset contributes exactly when its selected incidence count differs from one at every grid vertex.",
+      "nonvacuity": "The empty selection contributes at each width, and the entry lists forty-three configurations for the first width covered by the conjecture.",
+      "quantifiers": "A natural count is defined for each width by ranging over all edge subsets that satisfy the universal degree condition.",
+      "scope_and_credit": "The sequence term follows the original entry by Peter Kagey. Colin Barker’s recurrence concerns this count in a separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width three is included. Widths zero, one and two fail the antecedent, and zero is outside the OEIS offset.",
+      "clause": "strict-cutoff-and-congruence",
+      "conclusion": "Since three is a valid remainder on division by ten, the natural remainder equality is equivalent to the stated congruence.",
+      "definitions": "The value in the remainder expression is the natural cardinality of the literal no-leaf spanning edge selections at that width.",
+      "dependencies": "Natural remainder is applied to the cardinality already defined in the target. The recurrence belongs to the upstream proof of this conclusion.",
+      "hypotheses": "The only hypothesis is that the width is strictly greater than two. There are no side conditions on the width or the subgraphs.",
+      "nonvacuity": "Width three satisfies the strict bound, and the entry lists its count as forty-three, which has final digit three.",
+      "quantifiers": "The source universally quantifies over integer widths greater than two, which are exactly the natural widths admitted by the Lean implication.",
+      "scope_and_credit": "The conjecture and its strict cutoff come from Peter Kagey’s original OEIS comment. The fixed Trureturing declaration proves the full positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a505a9960a808ce2addb8f299517cf6b2fc5dd7b61b11efd70728327a93f5757",
+  "repository": "lean4human/L4H-20261210-104852-BD4D-kagey-a301976-grid-no-leaf-mod-ten",
+  "reviewer_operation": "site-review-hLDIPfzl9DXT22266BXXTqgwnY4jTiEprsiHUCP645k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The name, offset, matchstick interpretation and diagrams of OEIS A301976 establish the counted grid and include isolated grid points. The second comment gives a universal congruence starting at three columns. The frozen manuscript carries that full scope, and the Lean proposition encodes the exact edge choices, degree condition, natural count, strict cutoff and remainder. The formula section independently credits Colin Barker for two other claims. The fixed Trureturing declaration proves Kagey’s complete range.",
+  "source_digest": "8ca86b90ddb55b68d628c03ed7077db7f248f84b98495ac665e5d02d8fab606a",
+  "target_id": "proposition"
+}

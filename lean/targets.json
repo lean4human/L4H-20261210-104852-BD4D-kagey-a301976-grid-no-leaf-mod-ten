@@ -24,6 +24,30 @@
           "value": "该猜想预言，只要网格至少有三列，无叶生成子图计数的十进制末位就恒为 3。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset starts the sequence at one. The strict cutoff first applies at width three, horizontal edges require a next column, and degree zero is allowed.",
+        "correspondence": {
+          "conclusion": "The count of qualifying spanning edge selections has remainder three on division by ten for every width in the source range.",
+          "correspondence": "Canonical edge labels encode each adjacent pair once. Filtering the powerset by the literal degree restriction counts the configurations specified by the source, and natural remainder states its congruence.",
+          "definitions": "The entry’s unit-length matchsticks and illustrated isolated grid points agree with the finite set of nearest-neighbour edges, their incident selected-edge counts and the universal degree restriction.",
+          "hypotheses": "The graph has exactly three rows. Its width is a natural number strictly above two, and its full grid vertex set is fixed for every edge selection.",
+          "reviewer": "site-review-hLDIPfzl9DXT22266BXXTqgwnY4jTiEprsiHUCP645k",
+          "scope": "This is Kagey’s entire congruence. The two statements separately attributed to Colin Barker in the formula section have their own original locators.",
+          "source_statement": "The second comment in OEIS A301976 gives the final-digit conjecture for the sequence named in the entry and applies it at every width above two."
+        },
+        "dependencies": "The proposition uses finite edge sets, vertex incidence and natural remainder. The separately cited Trureturing solution uses Barker’s recurrence in its proof.",
+        "domains": "Widths and cardinalities are natural numbers. Three row indices and the given number of column indices form the finite grid vertex type.",
+        "evidence": {
+          "audit_sha256": "5e275b15c34c5e00f34eb0c29f6e7e06931ffaa45e768e290b00860f77ec01ff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a505a9960a808ce2addb8f299517cf6b2fc5dd7b61b11efd70728327a93f5757"
+        },
+        "nonvacuity": "Width three satisfies the strict width bound. The empty set of edges is an allowed spanning edge selection at every admissible width.",
+        "preparer": "site-publication-36693bf01b4229e6615b896bf460d3145fae41e6",
+        "reviewer": "site-review-hLDIPfzl9DXT22266BXXTqgwnY4jTiEprsiHUCP645k",
+        "source_sha256": "8ca86b90ddb55b68d628c03ed7077db7f248f84b98495ac665e5d02d8fab606a",
+        "target_digest": "4e741ab930e67dbbfc8a752055c84a6ca3789cfb513dccf6396a235ddea58466"
+      },
       "source": {
         "authors": [
           "Peter Kagey"
@@ -34,7 +58,7 @@
         "revision": "36693bf01b4229e6615b896bf460d3145fae41e6",
         "sha256": "8ca86b90ddb55b68d628c03ed7077db7f248f84b98495ac665e5d02d8fab606a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e741ab930e67dbbfc8a752055c84a6ca3789cfb513dccf6396a235ddea58466"
     }
   }
